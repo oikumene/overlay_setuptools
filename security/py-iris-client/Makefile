@@ -1,6 +1,6 @@
-PORTNAME=	dfir-iris-client
-DISTVERSION=	2.0.1
-PORTREVISION=	2
+PORTNAME=	dfir_iris_client
+DISTVERSION=	2.0.4
+PORTREVISION=	1
 DISTVERSIONPREFIX=	v
 CATEGORIES=	security python
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -25,5 +25,9 @@ USES=		python
 USE_PYTHON=	autoplist concurrent pep517
 
 NO_ARCH=	yes
+
+post-patch:
+	${REINPLACE_CMD} -e 's/%%VERSION%%/${DISTVERSION}/' \
+		${WRKSRC}/${PORTNAME}/__init__.py
 
 .include <bsd.port.mk>
